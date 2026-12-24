@@ -110,6 +110,13 @@
     .product-info ul{padding-left:21px;margin:8px 0 0;color:var(--muted)}
     .btn.whatsapp{display:block;background:#167a42;color:#fff;border-color:#167a42;text-align:center;margin-top:10px}
     .category-link{color:var(--gold);font-size:14px;font-weight:700;display:inline-block;margin-top:12px}
+
+    .product-grid{align-items:start}
+    .color-options{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 18px}
+    .color-option{font:inherit;font-size:14px;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:7px 10px;display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+    .color-option[aria-pressed="true"]{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold);font-weight:700}
+    .color-dot{height:15px;width:15px;border-radius:50%;display:inline-block}
+    .color-option:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
   </style>
 </head>
 
@@ -194,6 +201,34 @@
             <a class="btn whatsapp" href="https://wa.me/994707141291?text=Salam.%20Megawatt%209500%20NEW%20feninin%20qiym%C9%99tini%20%C3%B6yr%C9%99nm%C9%99k%20ist%C9%99rdim." target="_blank" rel="noopener noreferrer">WhatsApp ilə qiyməti öyrən</a>
           </div>
         </article>
+        <article class="product-card" id="ramsad-turbo-plus-9900">
+          <img class="variant-photo" src="images/turbo-plus-9900-goy.webp" alt="RamSad Turbo Plus 9.900 — Göy" width="1536" height="1517" loading="lazy">
+          <div class="product-info">
+            <span class="stock">✓ Stokda var</span>
+            <h3>RamSad Turbo Plus 9.900</h3>
+            <p>Peşəkar saç feni</p>
+            <p><strong>Güc:</strong> 2300–2500 W<br><strong>Rənglər:</strong> Göy, Bordo, Qara</p>
+            <div class="color-options" role="group" aria-label="Rəng seçimi"><button type="button" class="color-option" data-color="Göy" data-image="images/turbo-plus-9900-goy.webp" aria-pressed="true"><span class="color-dot" style="background:#11148f" aria-hidden="true"></span>Göy</button><button type="button" class="color-option" data-color="Bordo" data-image="images/turbo-plus-9900-bordo.webp" aria-pressed="false"><span class="color-dot" style="background:#74093f" aria-hidden="true"></span>Bordo</button><button type="button" class="color-option" data-color="Qara" data-image="images/turbo-plus-9900-qara.webp" aria-pressed="false"><span class="color-dot" style="background:#17191b" aria-hidden="true"></span>Qara</button></div>
+            <details>
+              <summary>Funksiyalar</summary>
+              <ul><li>4 temperatur rejimi</li><li>2 sürət rejimi</li><li>Soyuq hava funksiyası</li></ul>
+            </details>
+            <details>
+              <summary>Performans</summary>
+              <ul><li>Səs səviyyəsi: 69 dB</li><li>Hava axını: 99,90 m³/saat</li><li>Hava təzyiqi: 300 mm su sütunu</li></ul>
+            </details>
+            <details>
+              <summary>Texniki göstəricilər</summary>
+              <ul><li>AC mühərrik</li><li>Mühərrikin işləmə müddəti: 2000 saat</li><li>Çəki: 598 q</li><li>Kabelin uzunluğu: 3 metr</li><li>Keramik tor</li></ul>
+            </details>
+            <details>
+              <summary>Komplektasiya</summary>
+              <ul><li>2 ədəd hava yönləndirici başlıq</li></ul>
+            </details>
+            <p><strong>Qiymət: sorğu əsasında</strong></p>
+            <a class="btn whatsapp" href="https://wa.me/994707141291?text=Salam.%20RamSad%20Turbo%20Plus%209.900%20feninin%20qiym%C9%99tini%20%C3%B6yr%C9%99nm%C9%99k%20ist%C9%99rdim.%20R%C9%99ng%3A%20G%C3%B6y." target="_blank" rel="noopener noreferrer">WhatsApp ilə qiyməti öyrən</a>
+          </div>
+        </article>
       </div>
     </div>
   </section>
@@ -254,6 +289,25 @@
 </main>
 
 <footer><div class="wrap">© BERBERI · Bakı, Azərbaycan · Professional beauty supplies</div></footer>
+
+<script>
+  document.querySelectorAll('.product-card .color-options').forEach(function(group) {
+    var card = group.closest('.product-card');
+    var photo = card.querySelector('.variant-photo');
+    var whatsapp = card.querySelector('.btn.whatsapp');
+    var title = card.querySelector('h3').textContent;
+    group.addEventListener('click', function(e) {
+      var choice = e.target.closest('.color-option');
+      if (!choice || !group.contains(choice)) return;
+      group.querySelectorAll('.color-option').forEach(function(btn) {
+        btn.setAttribute('aria-pressed', String(btn === choice));
+      });
+      photo.src = choice.dataset.image;
+      photo.alt = title + ' — ' + choice.dataset.color;
+      whatsapp.href = 'https://wa.me/994707141291?text=' + encodeURIComponent('Salam. ' + title + ' feninin qiymətini öyrənmək istərdim. Rəng: ' + choice.dataset.color + '.');
+    });
+  });
+</script>
 </body>
 </html>
 
