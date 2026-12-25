@@ -155,7 +155,7 @@
       <div class="grid">
         <article class="item" id="avadanliqlar"><h3>Avadanlıqlar</h3><p>Gözəllik salonları üçün peşəkar avadanlıqlar.</p></article>
         <article class="item" id="fenler"><h3>Fenlər</h3><p>Peşəkar saç fenləri və keratin fenləri.</p><a class="category-link" href="#fenler-kataloq">Məhsullara bax →</a></article>
-        <article class="item" id="sacburanlar"><h3>Saçburanlar</h3><p>Müxtəlif diametrli saç burma alətləri.</p></article>
+        <article class="item" id="sacburanlar"><h3>Saçburanlar</h3><p>Müxtəlif diametrli saç burma alətləri.</p><a class="category-link" href="#sacburanlar-kataloq">Məhsullara bax →</a></article>
         <article class="item" id="sacsekillendiriciler"><h3>Saçşəkilləndiricilər</h3><p>Saç düzümü və formalaşdırılması üçün alətlər.</p></article>
         <article class="item" id="sacduzlesdirici-utuler"><h3>Saçdüzləşdirici ütülər</h3><p>Peşəkar saç ütüləri və keratin düzləşməsi üçün alətlər.</p></article>
         <article class="item" id="diger-mallar"><h3>Digər mallar</h3><p>Salonlar üçün müxtəlif alətlər və aksesuarlar.</p></article>
@@ -233,6 +233,54 @@
     </div>
   </section>
 
+  <section id="sacburanlar-kataloq">
+    <div class="wrap">
+      <h2>Saçburanlar</h2>
+      <div class="product-grid">
+        <article class="product-card" id="avatar-pro-sacburan">
+          <img class="diameter-photo" src="images/avatar-pro-25.webp" alt="AVATAR PRO saçburan — 25 mm" width="1152" height="1536" loading="lazy">
+          <div class="product-info">
+            <span class="stock">✓ Stokda var</span>
+            <h3>AVATAR PRO</h3>
+            <p>Uzun qızdırıcı səthə malik peşəkar saçburan.</p>
+            <p><strong>Temperatur:</strong> 135–230°C<br><strong>LED ekran:</strong> Var<br><strong>Diametrlər:</strong> 19, 25, 28, 32 mm</p>
+            <div class="color-options diameter-options" role="group" aria-label="Diametr seçimi"><button type="button" class="color-option" data-diameter="19" data-image="images/avatar-pro-19.webp" aria-pressed="false">19 mm</button><button type="button" class="color-option" data-diameter="25" data-image="images/avatar-pro-25.webp" aria-pressed="true">25 mm</button><button type="button" class="color-option" data-diameter="28" data-image="images/avatar-pro-28.webp" aria-pressed="false">28 mm</button><button type="button" class="color-option" data-diameter="32" data-image="images/avatar-pro-32.webp" aria-pressed="false">32 mm</button></div>
+            <details>
+              <summary>Texniki xüsusiyyətlər</summary>
+              <ul>
+                <li>Forma: dairəvi</li>
+                <li>Titan-almaz örtük</li>
+                <li>Mexaniki temperatur tənzimləyicisi</li>
+                <li>30 temperatur rejimi</li>
+                <li>İşçi səthin uzunluğu: 16 sm</li>
+                <li>Güc: 60 W</li>
+                <li>Gərginlik: 220 V</li>
+                <li>Kabelin uzunluğu: 2,7 m</li>
+                <li>Rəng: qara</li>
+              </ul>
+            </details>
+            <details>
+              <summary>Funksiyalar</summary>
+              <ul>
+                <li>LED ekran və işə hazırlıq göstəricisi</li>
+                <li>Sürətli qızma</li>
+                <li>72 dəqiqədən sonra avtomatik sönmə</li>
+                <li>360° fırlanan kabel</li>
+                <li>Təhlükəsiz ucluq və dayaq</li>
+              </ul>
+            </details>
+            <details>
+              <summary>Qutunun fotosu</summary>
+              <a href="images/avatar-pro-box.webp" target="_blank" rel="noopener noreferrer"><img src="images/avatar-pro-box.webp" alt="AVATAR PRO saçburanın qutusu" width="1152" height="1536" loading="lazy"></a>
+            </details>
+            <p><strong>Qiymət: sorğu əsasında</strong></p>
+            <a class="btn whatsapp" href="https://wa.me/994707141291?text=Salam.%20AVATAR%20PRO%20sa%C3%A7buran%C4%B1n%20qiym%C9%99tini%20%C3%B6yr%C9%99nm%C9%99k%20ist%C9%99rdim.%20Diametr%3A%2025%20mm." target="_blank" rel="noopener noreferrer">WhatsApp ilə qiyməti öyrən</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
   <section class="soft">
     <div class="wrap columns">
       <div>
@@ -291,7 +339,7 @@
 <footer><div class="wrap">© BERBERI · Bakı, Azərbaycan · Professional beauty supplies</div></footer>
 
 <script>
-  document.querySelectorAll('.product-card .color-options').forEach(function(group) {
+  document.querySelectorAll('.product-card .color-options:not(.diameter-options)').forEach(function(group) {
     var card = group.closest('.product-card');
     var photo = card.querySelector('.variant-photo');
     var whatsapp = card.querySelector('.btn.whatsapp');
@@ -305,6 +353,21 @@
       photo.src = choice.dataset.image;
       photo.alt = title + ' — ' + choice.dataset.color;
       whatsapp.href = 'https://wa.me/994707141291?text=' + encodeURIComponent('Salam. ' + title + ' feninin qiymətini öyrənmək istərdim. Rəng: ' + choice.dataset.color + '.');
+    });
+  });
+  document.querySelectorAll('.diameter-options').forEach(function(group) {
+    var card = group.closest('.product-card');
+    var photo = card.querySelector('.diameter-photo');
+    var whatsapp = card.querySelector('.btn.whatsapp');
+    group.addEventListener('click', function(e) {
+      var choice = e.target.closest('[data-diameter]');
+      if (!choice || !group.contains(choice)) return;
+      group.querySelectorAll('[data-diameter]').forEach(function(btn) {
+        btn.setAttribute('aria-pressed', String(btn === choice));
+      });
+      photo.src = choice.dataset.image;
+      photo.alt = 'AVATAR PRO saçburan — ' + choice.dataset.diameter + ' mm';
+      whatsapp.href = 'https://wa.me/994707141291?text=' + encodeURIComponent('Salam. AVATAR PRO saçburanın qiymətini öyrənmək istərdim. Diametr: ' + choice.dataset.diameter + ' mm.');
     });
   });
 </script>
