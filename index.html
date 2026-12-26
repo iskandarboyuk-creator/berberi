@@ -277,8 +277,8 @@
               <summary>Qutunun fotosu</summary>
               <a href="images/avatar-pro-box.webp" target="_blank" rel="noopener noreferrer"><img src="images/avatar-pro-box.webp" alt="AVATAR PRO saçburanın qutusu" width="1152" height="1536" loading="lazy"></a>
             </details>
-            <p><strong>Qiymət: sorğu əsasında</strong></p>
-            <a class="btn whatsapp" href="https://wa.me/994707141291?text=Salam.%20AVATAR%20PRO%20sa%C3%A7buran%C4%B1n%20qiym%C9%99tini%20%C3%B6yr%C9%99nm%C9%99k%20ist%C9%99rdim.%20Diametr%3A%2025%20mm." target="_blank" rel="noopener noreferrer">WhatsApp ilə qiyməti öyrən</a>
+            <p class="product-price" aria-label="Qiymət: 100 manat">100 ₼</p>
+            <a class="btn whatsapp" href="https://wa.me/994707141291?text=Salam.%20AVATAR%20PRO%20sa%C3%A7buran%20(100%20%E2%82%BC)%20sifari%C5%9F%20etm%C9%99k%20ist%C9%99rdim.%20Diametr%3A%2025%20mm." target="_blank" rel="noopener noreferrer">WhatsApp ilə sifariş et</a>
           </div>
         </article>
       </div>
@@ -446,7 +446,9 @@
       });
       photo.src = choice.dataset.image;
       photo.alt = 'AVATAR PRO saçburan — ' + choice.dataset.diameter + ' mm';
-      whatsapp.href = 'https://wa.me/994707141291?text=' + encodeURIComponent('Salam. AVATAR PRO saçburanın qiymətini öyrənmək istərdim. Diametr: ' + choice.dataset.diameter + ' mm.');
+      var price = card.querySelector('.product-price');
+      var message = price ? 'Salam. AVATAR PRO saçburan (' + price.textContent.trim() + ') sifariş etmək istərdim.' : 'Salam. AVATAR PRO saçburanın qiymətini öyrənmək istərdim.';
+      whatsapp.href = 'https://wa.me/994707141291?text=' + encodeURIComponent(message + ' Diametr: ' + choice.dataset.diameter + ' mm.');
     });
   });
 </script>
